@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOSS ROMEO LOGISTIX | Best Car Dealer in Harare</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+            background-color: #000; 
+            color: #fff; 
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- VARIABLES --- */
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #B8962E;
+            --dark-gray: #111;
+            --light-gray: #888;
+        }
+
+        /* --- UTILITIES --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 10px; 
+            padding: 15px 30px; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+        .btn-gold { background-color: var(--gold); color: #000; }
+        .btn-gold:hover { background-color: var(--gold-hover); transform: translateY(-2px); }
+        .btn-outline { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; }
+        .btn-outline:hover { background: rgba(255,255,255,0.2); }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 0;
+            z-index: 1000;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        nav .flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; flex-direction: column; }
+        .logo h1 { font-size: 22px; letter-spacing: -1px; font-weight: 900; }
+        .logo span { color: var(--gold); }
+        .logo p { font-size: 10px; text-transform: uppercase; letter-spacing: 3px; color: var(--light-gray); }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #ccc; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to right, #000 30%, transparent), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-content { max-width: 700px; }
+        .badge { 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 5px; 
+            background: rgba(212, 175, 55, 0.15); 
+            color: var(--gold); 
+            padding: 5px 15px; 
+            border-radius: 20px; 
+            font-size: 11px; 
+            font-weight: bold; 
+            text-transform: uppercase;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 20px;
+        }
+        .hero h2 { font-size: clamp(40px, 8vw, 80px); line-height: 0.9; font-weight: 900; margin-bottom: 20px; text-transform: uppercase; }
+        .hero p { font-size: 18px; color: #ccc; margin-bottom: 30px; max-width: 500px; font-weight: 300; }
+        .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; }
+
+        /* --- INVENTORY --- */
+        .section { padding: 100px 0; background-color: #050505; }
+        .section-header { margin-bottom: 60px; display: flex; justify-content: space-between; align-items: flex-end; }
+        .section-header h3 { font-size: 40px; text-transform: uppercase; font-weight: 900; }
+        .section-header h3 span { color: #444; }
+        .section-header p { color: var(--gold); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; font-size: 12px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 30px; }
+        .card { 
+            background: var(--dark-gray); 
+            border-radius: 25px; 
+            overflow: hidden; 
+            border: 1px solid rgba(255,255,255,0.05); 
+            transition: 0.4s;
+        }
+        .card:hover { border-color: rgba(212, 175, 55, 0.3); transform: translateY(-10px); }
+        .card-img { height: 250px; position: relative; overflow: hidden; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card:hover .card-img img { transform: scale(1.1); }
+        .card-info { padding: 25px; }
+        .card-tag { color: var(--gold); font-size: 11px; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; display: block; }
+        .card-title { font-size: 24px; font-weight: bold; margin-bottom: 15px; }
+        .card-meta { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); pt: 20px; margin-top: 20px; padding-top: 20px; }
+        .price { font-size: 22px; font-weight: 900; }
+        .type { color: var(--light-gray); font-size: 13px; }
+        .card-btn { 
+            width: 100%; 
+            margin-top: 20px; 
+            background: rgba(255,255,255,0.05); 
+            color: #fff; 
+            padding: 15px; 
+            border-radius: 15px; 
+            text-align: center; 
+            font-weight: bold; 
+        }
+        .card-btn:hover { background: var(--gold); color: #000; }
+
+        /* --- FOOTER --- */
+        footer { padding: 80px 0 40px; background: #000; border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; margin-bottom: 50px; }
+        .footer-col h4 { margin-bottom: 25px; font-size: 14px; text-transform: uppercase; letter-spacing: 2px; }
+        .footer-col p { color: var(--light-gray); font-size: 14px; line-height: 1.8; }
+        .contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; color: var(--light-gray); font-size: 14px; }
+        .contact-item svg { color: var(--gold); }
+        .copyright { text-align: center; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.05); color: #444; font-size: 12px; }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero { background-position: 70% center; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container flex">
+            <div class="logo">
+                <h1>BOSS ROMEO <span>LOGISTIX</span></h1>
+                <p>Best Car Dealer in Harare</p>
+            </div>
+            <div class="nav-links">
+                <a href="#inventory">Inventory</a>
+                <a href="#contact">Contact</a>
+                <a href="tel:+263782810128" class="btn btn-gold" style="padding: 10px 20px; font-size: 14px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l2.28-2.28a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    +263 782 810 128
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                    Premium Selection
+                </div>
+                <h2>BOSS ROMEO <br><span style="color: var(--gold);">LOGISTIX</span></h2>
+                <p>Harare's elite destination for high-end vehicles. We deliver power, luxury, and reliability directly to your driveway.</p>
+                <div class="hero-btns">
+                    <a href="#inventory" class="btn btn-gold">
+                        Explore Inventory
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="tel:+263782810128" class="btn btn-outline">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventory Section -->
+    <section class="section" id="inventory">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <p>Our Showroom</p>
+                    <h3>Featured <span>Inventory</span></h3>
+                </div>
+                <a href="tel:+263782810128" class="btn btn-outline">Call for Pricing</a>
+            </div>
+
+            <div class="grid">
+                <!-- Car 1 -->
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&q=80&w=800" alt="Toyota Aqua">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Toyota • 2018</span>
+                        <h4 class="card-title">Toyota Aqua</h4>
+                        <div class="card-meta">
+                            <span class="price">$8,500</span>
+                            <span class="type">Hybrid Hatchback</span>
+                        </div>
+                        <a href="tel:+263782810128" class="card-btn">Inquire Now</a>
+                    </div>
+                </div>
+
+                <!-- Car 2 -->
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&q=80&w=800" alt="Nissan X-Trail">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Nissan • 2017</span>
+                        <h4 class="card-title">Nissan X-Trail</h4>
+                        <div class="card-meta">
+                            <span class="price">$14,200</span>
+                            <span class="type">Family SUV</span>
+                        </div>
+                        <a href="tel:+263782810128" class="card-btn">Inquire Now</a>
+                    </div>
+                </div>
+
+                <!-- Car 3 -->
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1594070319944-7c0c63146b73?auto=format&fit=crop&q=80&w=800" alt="Honda Fit">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Honda • 2016</span>
+                        <h4 class="card-title">Honda Fit</h4>
+                        <div class="card-meta">
+                            <span class="price">$7,800</span>
+                            <span class="type">Compact Hatchback</span>
+                        </div>
+                        <a href="tel:+263782810128" class="card-btn">Inquire Now</a>
+                    </div>
+                </div>
+
+                <!-- Car 4 -->
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&q=80&w=800" alt="Toyota RunX">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Toyota • 2005</span>
+                        <h4 class="card-title">Toyota RunX</h4>
+                        <div class="card-meta">
+                            <span class="price">$6,500</span>
+                            <span class="type">Reliable Hatchback</span>
+                        </div>
+                        <a href="tel:+263782810128" class="card-btn">Inquire Now</a>
+                    </div>
+                </div>
+
+                <!-- Car 5 -->
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&q=80&w=800" alt="Nissan NP200">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Nissan • 2015</span>
+                        <h4 class="card-title">Nissan NP200</h4>
+                        <div class="card-meta">
+                            <span class="price">$9,000</span>
+                            <span class="type">Utility Pickup</span>
+                        </div>
+                        <a href="tel:+263782810128" class="card-btn">Inquire Now</a>
+                    </div>
+                </div>
+
+                <!-- Car 6 -->
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1594568284297-7c64464062b1?auto=format&fit=crop&q=80&w=800" alt="Toyota Land Cruiser">
+                    </div>
+                    <div class="card-info">
+                        <span class="card-tag">Toyota • 2021</span>
+                        <h4 class="card-title">Land Cruiser</h4>
+                        <div class="card-meta">
+                            <span class="price">$45,000</span>
+                            <span class="type">Luxury SUV</span>
+                        </div>
+                        <a href="tel:+263782810128" class="card-btn">Inquire Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h1 style="font-size: 20px; font-weight: 900; margin-bottom: 15px;">BOSS ROMEO <span style="color: var(--gold);">LOGISTIX</span></h1>
+                    <p>The most trusted car dealership in Harare, Zimbabwe. We provide high-quality vehicles with a focus on customer satisfaction and reliability.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l2.28-2.28a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        +263 782 810 128
+                    </div>
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        Harare, Zimbabwe
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Hours</h4>
+                    <p>Mon - Fri: 08:00 - 18:00</p>
+                    <p>Saturday: 09:00 - 16:00</p>
+                    <p>Sunday: Closed</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 BOSS ROMEO LOGISTIX. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
